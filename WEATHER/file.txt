@@ -1,0 +1,43 @@
+api key :
+504edf809fe1d018eb1f4d7b25900b99
+
+link: https://openweathermap.org/current
+Built-in API request by city name:
+
+for belin data :
+https://api.openweathermap.org/data/2.5/weather?q=berlin&appid=504edf809fe1d018eb1f4d7b25900b99
+
+for germany data :
+https://api.openweathermap.org/data/2.5/weather?q=germany&appid=504edf809fe1d018eb1f4d7b25900b99
+
+
+<script src="script.js">
+        const apiKey = "504edf809fe1d018eb1f4d7b25900b99";
+        
+        // Utilisez EXACTEMENT la même URL que vous avez testée
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?q=berlin&appid=504edf809fe1d018eb1f4d7b25900b99&units=metric";
+
+        async function checkWeather(){
+            try {
+                console.log("🔄 Requête envoyée à:", apiUrl);
+                
+                const response = await fetch(apiUrl);
+                
+                console.log("📊 Statut de la réponse:", response.status);
+                console.log("✅ Réponse OK:", response.ok);
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log("🌍 DONNÉES MÉTÉO:", data);
+                
+            } catch (error) {
+                console.error("❌ ERREUR:", error);
+            }
+        }
+
+        // Lance la vérification
+        checkWeather();
+    </script>

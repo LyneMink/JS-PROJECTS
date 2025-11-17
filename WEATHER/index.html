@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEATHER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    
+<body>
+    <div class="card1">
+        <div class="search">
+            <input placeholder="enter city name" type="text" spellcheck="false" >
+                <button> <img src="./images/searcher_loup.png"> </button>
+        </div>
+        <div class="weather">
+            <img 
+            src="./images/cloud.png" 
+            class="icone">
+            <h1 class="temp"> 22°c</h1>
+            <h2 class="city"> New York </h2>
+            <div class="details">
+                <div class="col">
+                    <img src="./images/wind.png" >
+                    <div>
+                        <p class="humidity"> 50% </p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="./images/win.png" >
+                    <div>
+                        <p class="wind"> 15km/h </p>
+                        <p>Wind Speed </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        //Une clé API (ou API key) est un code unique, semblable à un mot de passe, utilisé pour identifier et authentifier
+        // une application ou un utilisateur qui souhaite interagir avec une API 
+
+        // une api for weather est un code unique , semblable a un mot de passe , permettant a un site web ou application d'acceder a des 
+        //  a des donnees meteologiques fournit par un service D'API meteo 
+        // le notre est openWeather
+        const apiKey = "504edf809fe1d018eb1f4d7b25900b99";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+        const searchBox = document.querySelector(".search input")
+        const searchBtn = document.querySelector(".search button")
+        const weather_icone = document.querySelector(".icone")
+
+        async function checkWeather(city){
+            const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+            var data = await response.json();
+
+            <!-- console.log(data);  -->
+            document.querySelector(".city").innerHTML = data.name;
+            document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°c" ;
+            document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+            document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+
+            if(data.weather[0].main == "Clouds"){
+                console.log("ready image 1")
+                weather_icone.src = "images/cloudy.png";
+                console.log("fin image 1")
+            }
+            else if(data.weather[0].main == "Clear"){
+                console.log("fin image 2")
+                weather_icone.src = "images/moon.png";
+            }
+             else if(data.weather[0].main == "Rain"){
+                weather_icone.src = "images/rain-day.png";
+            }
+             else if(data.weather[0].main == "Drizzle"){
+                weather_icone.src = "images/win.png";
+            }
+             else if(data.weather[0].main == "Mist"){
+                weather_icone.src = "images/wind.png";
+            }
+            document.querySelector(".weather").style.display = "block";
+        }
+        searchBtn.addEventListener("click", ()=>{
+        checkWeather(searchBox.value);
+
+        });
+    </script>
+</body>
+</html>
